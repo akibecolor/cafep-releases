@@ -14,6 +14,56 @@ AI エージェントと開発の道具を列に並べて使うデスクトッ�
 - Windows 10 / 11(x64 と ARM64)
 - macOS 13(Ventura)以降の Apple シリコンの mac(M1 以降)。Intel の mac の版はありません
 
+## 入れ方
+
+**Release のファイルを手で落とす必要はありません。** 下のコマンドが、その PC に合うものを選んで落とし、署名を確かめてから入れます。
+画面(クライアント)と、列を動かすホストは 1 つにまとまっているので、別々に入れる必要はありません。GitHub のアカウントも要りません。
+
+### Windows
+
+1. スタートメニューで「PowerShell」を探して開きます。管理者として開く必要はありません。
+2. 次の 2 行を、1 行ずつ貼り付けて Enter を押します。1 行目で入れるためのスクリプトを落とし、2 行目で動かします。
+
+```powershell
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $ProgressPreference = 'SilentlyContinue'; Invoke-WebRequest -UseBasicParsing https://github.com/akibecolor/cafep-releases/releases/latest/download/update-cafep.ps1 -OutFile $env:TEMP\update-cafep.ps1
+```
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File $env:TEMP\update-cafep.ps1
+```
+
+3. 終わると cafep が起動します。次からは、デスクトップかスタートメニューの「cafep」で開きます。
+   - SmartScreen の警告が出たら、「詳細情報」→「実行」で進めます(Windows の版には、まだ OS の署名がありません)
+4. 初めての PC では、cafep の画面に出る「この PC のホストを入れる」を押します(下の「起動したら」)。
+
+入る場所は `%LOCALAPPDATA%\cafep\app` です。x64 と ARM64 は自動で見分けます。
+
+### macOS
+
+1. 「ターミナル」を開きます(Spotlight で「ターミナル」と打つと出ます)。
+2. 次の 1 行を貼り付けて Enter を押します。
+
+```bash
+curl -fsSL https://github.com/akibecolor/cafep-releases/releases/latest/download/update-cafep.sh -o "$TMPDIR/update-cafep.sh" && /bin/bash "$TMPDIR/update-cafep.sh"
+```
+
+3. 終わると cafep が起動します。次からは、ホームの「アプリケーション」フォルダの `cafep.app` で開きます。
+4. 初めての mac では、「この PC のホストを入れる」を押します(下の「起動したら」)。
+
+入る場所は `~/Applications/cafep` です。
+
+### 起動したら
+
+1. 「この PC のホストを入れる」を押します。ホストは列を動かす裏方で、cafep を閉じても列の作業を続けます。1 台の PC だけで使うときも要ります。
+2. 「Claude CLI を入れる」が出たら押します。cafep が使う版の Claude Code が入ります。
+3. 設定の「ホスト・アカウント」の「アカウントを追加」で、Claude にログインします。
+4. 「新しい列」で作業するフォルダを選ぶと、チャットやターミナルが使えます。
+
+### Stable と Nightly
+
+何も付けなければ、落ち着いた版の Stable が入ります。毎日の開発中の版(Nightly)を使うときは、Windows は 2 行目、macOS は 1 行の最後に
+` -Channel nightly` を足します。後から設定の「アップデート」でも替えられます。
+
 ## 版の種類(受け取る版)
 
 - **Stable**: Nightly のうち、使って問題の無かった版を選んで出す落ち着いた版です。タグは `stable-<版>`(例 `stable-0.7.459`)。
@@ -26,43 +76,15 @@ AI エージェントと開発の道具を列に並べて使うデスクトッ�
 タグ `stable` と `nightly` の Release は、それぞれの最新の版を指す札です(`version.json` と署名だけを置きます。更新のスクリプトが
 読みます)。
 
-## 入れ方(GitHub のアカウントは要りません)
-
-### Windows
-
-PowerShell を開き、次の 2 行を順に打ちます。1 行目で更新のスクリプトを落とし、2 行目で動かします。
-
-```powershell
-[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $ProgressPreference = 'SilentlyContinue'; Invoke-WebRequest -UseBasicParsing https://github.com/akibecolor/cafep-releases/releases/latest/download/update-cafep.ps1 -OutFile $env:TEMP\update-cafep.ps1
-```
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File $env:TEMP\update-cafep.ps1
-```
-
-`%LOCALAPPDATA%\cafep\app` に入り、デスクトップに「cafep」、スタートメニューの「cafep」のフォルダに「cafep」と「cafep を更新」が
-できて、cafep が起動します。管理者の権限は要りません。入るのは Stable です。最初から Nightly を受け取るときは、2 行目の最後に ` -Channel nightly` を足します。
-
-### macOS
-
-ターミナルで次を打ちます。
-
-```bash
-curl -fsSL https://github.com/akibecolor/cafep-releases/releases/latest/download/update-cafep.sh -o "$TMPDIR/update-cafep.sh" && /bin/bash "$TMPDIR/update-cafep.sh"
-```
-
-`~/Applications/cafep` に入り、cafep が起動します(Finder の「アプリケーション」の自分のフォルダに `cafep.app` ができます)。
-入るのは Stable です。最初から Nightly を受け取るときは、最後の `"$TMPDIR/update-cafep.sh"` の後に ` -Channel nightly` を足します。
-
 ## 更新
 
-受け取る版(Stable か Nightly)の新しい版が出ると、cafep の画面の右下に知らせが出ます。「更新する」を押すか、設定の「アップデート」で自動にできます。
+受け取る版(Stable か Nightly)の新しい版が出ると、cafep の窓の上のほうに知らせが出ます。「更新する」を押すか、設定の「アップデート」で自動にできます。
 Windows はスタートメニューの「cafep」のフォルダの「cafep を更新」、mac は `~/Applications/cafep/cafep を更新.command` でも更新できます。
 
 ## Release の物
 
-Release の物は、手で落として使う物ではありません。上の入れ方のスクリプトが、この PC に要る物だけを選んで落とし、署名と SHA-256 を
-確かめてから入れます。
+Release に並ぶファイルは、入れるときと更新のときに cafep が使うものです。手で落とす必要はありません(上の「入れ方」)。
+それぞれの役目は次のとおりです。
 
 | 物 | 中身 |
 |---|---|
@@ -168,7 +190,10 @@ GitHub, Google Drive, ...). This repository only hosts releases; the source code
   `-Channel nightly` to get Nightly from the start. Windows installs into `%LOCALAPPDATA%\cafep\app` (no administrator rights)
   and adds "cafep" to the desktop and a "cafep" folder to the Start menu with "cafep" and "cafep を更新" (Update cafep). macOS
   installs into `~/Applications/cafep` and adds `~/Applications/cafep.app`.
-- **Update**: cafep shows a notice at the bottom right when a new version of your channel is out ("更新する" = Update, or turn
+- **First start**: you do not need to download any release file by hand; the client and the host that runs columns come together.
+  Click "この PC のホストを入れる" (install the host on this PC), then "Claude CLI を入れる" (install Claude Code) if it is shown,
+  add your Claude account in Settings, and create a column with "新しい列" (new column).
+- **Update**: cafep shows a notice at the top of the window when a new version of your channel is out ("更新する" = Update, or turn
   on automatic updates in Settings > Update). You can also run "cafep を更新" from the Start menu (Windows) or
   `~/Applications/cafep/cafep を更新.command` (macOS).
 - **Release assets** are not meant to be downloaded by hand; the install script picks what this PC needs and verifies it.
