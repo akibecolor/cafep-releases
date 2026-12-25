@@ -63,6 +63,8 @@ cafep には、利用状況や落ちたときの記録を作者へ送る仕組�
 
 ## 安全に関わる問題の知らせ方
 
-資格情報が漏れる・ほかの人に操作されるといった問題を見つけたら、[Issues](https://github.com/akibecolor/cafep-releases/issues)
-には**詳しいやり方を書かず**、「安全に関わる問題を知らせたい」とだけ書いてください。やり取りの方法を返します。Issues は誰でも
-読めます。
+資格情報が漏れる・ほかの人に操作されるといった問題を見つけたら、GitHub の
+[非公開の報告](https://github.com/akibecolor/cafep-releases/security/advisories/new) から知らせてください(GitHub のアカウントが
+要ります)。報告は作者だけが読めます。起きること・再現の手順・cafep の版と OS を書いてください。資格情報そのものは書かないでください。
+
+[Issues](https://github.com/akibecolor/cafep-releases/issues) は誰でも読めるので、安全に関わる問題には使わないでください。
