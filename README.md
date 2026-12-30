@@ -1,7 +1,7 @@
 # cafep
 
-cafep は、Claude Code・ターミナル・エディタ・Git・ブラウザを「列」に並べて使うデスクトップアプリです(Windows・macOS)。
-作業ごとに列を 1 つ作り、いくつもの作業を横に並べて進めます。列は手元の PC でも、ssh でつないだ別の機械でも動きます。
+cafep は、Claude Code・ターミナル・エディタ・Git・ブラウザを「列」に並べて使うデスクトップアプリです(Windows・macOS。
+Linux は試し版)。作業ごとに列を 1 つ作り、いくつもの作業を横に並べて進めます。列は手元の PC でも、ssh でつないだ別の機械でも動きます。
 
 このリポジトリは配布用です。ソースコードはここにはありません。cafep は Anthropic の公式の製品ではありません。Claude と
 Claude Code は Anthropic の製品です。
@@ -23,9 +23,10 @@ Claude Code は Anthropic の製品です。
 
 始める前に、次の 3 つを確かめてください。
 
-- **OS**: Windows 10 / 11(x64・ARM64)か、macOS 13(Ventura)以降の Apple シリコンの Mac(M1 以降)。Intel の Mac の版はありません
+- **OS**: Windows 10 / 11(x64・ARM64)か、macOS 13(Ventura)以降の Apple シリコンの Mac(M1 以降)。Intel の Mac の版はありません。
+  Linux(x64)は [試し版](#linux試し版) があります
 - **Git**: 入っていなければ入れます。Windows は PowerShell で `winget install --id Git.Git -e --source winget`、Mac はターミナルで
-  `xcode-select --install`
+  `xcode-select --install`、Linux はその OS の入れ方で
 - **Claude の契約**: Claude Code を使える Claude のアカウント。料金は Anthropic との契約によります。
   Claude Code を別に入れておく必要はありません(cafep の画面のボタンで入ります)
 
@@ -63,6 +64,23 @@ Claude Code は Anthropic の製品です。
 
 入る場所は `~/Applications/cafep` です。`~/Applications` に `cafep.app`、`~/Applications/cafep` に「cafep を更新.command」ができます。
 
+### Linux(試し版)
+
+x64 の Linux で使える、試し版です。まだ Nightly だけで、Stable にはありません。
+
+1. ターミナルを開きます。SteamOS では、デスクトップモードで開きます。
+2. 次の 1 行を貼り付けて Enter を押します。管理者の権限は要りません。
+
+   ```bash
+   curl -fsSL https://github.com/akibecolor/cafep-releases/releases/latest/download/update-cafep-linux.sh | bash
+   ```
+
+3. 「署名を確かめました」「SHA-256 を確かめました」と進み、「入れました」と出れば終わりです。
+4. アプリの一覧の「cafep」から起動します。
+
+入る場所は `~/.local/share/cafep-app` です。アプリの中からの更新はまだできません。新しい版にするときは、cafep を閉じて、同じ 1 行を
+もう一度動かします。消し方は [Linux の画面](docs/faq.md#linux-の画面試し版) にあります。
+
 ### 起動したら
 
 1. 「この PC のホストを入れる」を押します。1 台の PC だけで使うときも要ります。
@@ -75,7 +93,8 @@ Claude Code は Anthropic の製品です。
 ### Stable と Nightly
 
 何も付けなければ、落ち着いた版の **Stable** が入ります。毎日の開発中の版(**Nightly**)を使うときは、Windows は 2 行目、macOS は
-1 行の最後に ` -Channel nightly` を足します。後から設定の「アップデート」の「受け取る版」でも替えられます。
+1 行の最後に ` -Channel nightly` を足します。後から設定の「アップデート」の「受け取る版」でも替えられます。Linux は、今は
+Nightly だけです。
 
 ## 使い方
 
@@ -92,7 +111,7 @@ Claude Code は Anthropic の製品です。
 
 - **更新**: 新しい版が出ると、窓の上のほうに知らせが出ます。「更新する」を押すと、cafep が閉じて新しい版で開き直します。初めは、
   PC の操作が 10 分無いときに自動でも更新します(設定の「アップデート」で切れます)。列と実行中の Claude は止まりません。
-  詳しくは [更新する](docs/guide.md#更新する)
+  詳しくは [更新する](docs/guide.md#更新する)。Linux の試し版は、入れたときの 1 行をもう一度動かします
 - **消し方**: 手順は [cafep を消す](docs/faq.md#cafep-を消す)
 
 ## 不具合の知らせ
@@ -111,12 +130,12 @@ Claude Code は Anthropic の製品です。
 
 ## English
 
-cafep is a desktop app for Windows and macOS that puts Claude Code, terminals, an editor, Git and a browser side by side in
+cafep is a desktop app for Windows and macOS (Linux: preview) that puts Claude Code, terminals, an editor, Git and a browser side by side in
 columns, one column per task. Columns run on this PC or on another machine over ssh or Tailscale (a GPU server, WSL, ...) and
 keep running when you close the window. Each column can use its own accounts. The app's UI and these guides are in Japanese.
 This repository only hosts releases; the source code is not here. cafep is not an official Anthropic product. Claude and Claude Code are products of Anthropic.
 
-**Requirements**: Windows 10 / 11 (x64 or ARM64), or macOS 13 or later on Apple silicon (no Intel build); Git; and a Claude
+**Requirements**: Windows 10 / 11 (x64 or ARM64), or macOS 13 or later on Apple silicon (no Intel build), or x64 Linux (preview); Git; and a Claude
 account that can use Claude Code. You do not need to install Claude Code yourself, download any release file by hand, or have
 a GitHub account.
 
@@ -140,6 +159,16 @@ curl -fsSL https://github.com/akibecolor/cafep-releases/releases/latest/download
 ```
 
 cafep starts when it is done; next time, open `~/Applications/cafep.app`. It is installed in `~/Applications/cafep`.
+
+**Linux (preview, x64)**: open a terminal and run this line. No root access is needed. On SteamOS, use
+desktop mode.
+
+```bash
+curl -fsSL https://github.com/akibecolor/cafep-releases/releases/latest/download/update-cafep-linux.sh | bash
+```
+
+Then open "cafep" from your app launcher. It is installed in `~/.local/share/cafep-app`. Only Nightly is available for now, and
+there is no in-app update yet: close cafep and run the same line again to update.
 
 **First start**: click "この PC のホストを入れる" (install the host on this PC), then "Claude CLI を入れる" (install Claude Code) if
 it is shown, add your Claude account in Settings > "ホスト・アカウント" (hosts and accounts), and create a column with "新しい列"

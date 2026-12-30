@@ -95,7 +95,8 @@ cafep は、今は無料です(商用の作業にも使えます)。条件は [L
 使えません。画面もホストも、Apple シリコン(M1 以降)だけです。
 
 **Linux で使えますか**
-Linux は、列を動かすホストとして使えます([別の機械で動かす](hosts.md))。画面を出す cafep は、Windows と Mac だけを配っています。
+Linux は、列を動かすホストとして使えます([別の機械で動かす](hosts.md))。画面を出す cafep も、
+x64 の試し版があります([入れ方](../README.md#linux試し版))。まだ Nightly だけで、アプリの中からの更新はできません。
 
 **cafep を閉じると、Claude は止まりますか**
 止まりません。ホストが動かし続けます。PC が眠ったり電源が切れたりすると止まります。
@@ -148,6 +149,19 @@ Linux は、列を動かすホストとして使えます([別の機械で動か
      Claude Code のものです
    - `make-local-signing-cert.sh` を使ったときは、証明書「cafep local signing」も消します
 6. Dock に留めた cafep は、Dock の外へドラッグして外します
+
+### Linux の画面(試し版)
+
+cafep を閉じ、次を打ちます。1 つ目がアプリ、2 つ目が画面の設定です。この PC にホストも入れたときは、次の「ssh でつないだ Linux の
+ホスト」の手順でホストも消します。
+
+```bash
+rm -rf ~/.local/share/cafep-app ~/.local/share/applications/cafep.desktop ~/.local/share/icons/hicolor/512x512/apps/cafep.png
+```
+
+```bash
+rm -rf ~/.config/cafep
+```
 
 ### ssh でつないだ Linux のホスト
 
