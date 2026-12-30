@@ -156,7 +156,7 @@ cafep を閉じ、次を打ちます。1 つ目がアプリ、2 つ目が画面�
 ホスト」の手順でホストも消します。
 
 ```bash
-rm -rf ~/.local/share/cafep-app ~/.local/share/applications/cafep.desktop ~/.local/share/icons/hicolor/512x512/apps/cafep.png
+rm -rf ~/.local/share/cafep-app ~/.local/share/applications/cafep.desktop ~/.local/share/icons/hicolor/*/apps/cafep.png
 ```
 
 ```bash
