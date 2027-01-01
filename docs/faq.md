@@ -65,15 +65,25 @@
   /bin/bash ~/Applications/cafep/update-cafep.sh -Rollback
   ```
 
+  Linux は `~/.local/share/cafep-app/update-cafep-linux.sh --rollback` です(1.0.576 以降)
+
 ## ログの場所
 
-| もの   | Windows                               | Mac                               | Linux(ホスト)               |
-| ------ | ------------------------------------- | --------------------------------- | --------------------------- |
-| ホスト | `%LOCALAPPDATA%\cafep\logs`           | `~/Library/Logs/cafep`            | `~/.local/state/cafep/logs` |
-| 更新   | `%LOCALAPPDATA%\cafep\app\update.log` | `~/Applications/cafep/update.log` | ―                           |
+| もの   | Windows                               | Mac                               | Linux                                 |
+| ------ | ------------------------------------- | --------------------------------- | ------------------------------------- |
+| ホスト | `%LOCALAPPDATA%\cafep\logs`           | `~/Library/Logs/cafep`            | `~/.local/state/cafep/logs`           |
+| 更新   | `%LOCALAPPDATA%\cafep\app\update.log` | `~/Applications/cafep/update.log` | `~/.local/share/cafep-app/update.log` |
 
-不具合を知らせるときは、設定の「診断」の「診断の束を作る」で、ログと状態を 1 つの zip にできます。どこにも送らず、PC に保存する
-だけです。Issues は誰でも読めるので、添える前に中身を確かめてください。
+## 不具合・要望を知らせる
+
+[Issues の「New issue」](https://github.com/akibecolor/cafep-releases/issues/new/choose) から、ひな形を選んで書いてください
+(GitHub のアカウントが要ります)。日本語でも英語でも構いません。
+
+- **Issues は誰でも読めます。** トークン・パスワード、会社やお客さまの名前は書かないでください
+- ログは、頼まれるまで付けなくて大丈夫です。要るときは、設定の「診断」の「診断の束を作る」で、ログと状態を 1 つの zip にできます。
+  どこにも送らず、PC に保存するだけです。秘密の形をした文字とメールアドレスは伏せますが、機械やフォルダの名前は残るので、添える前に
+  中を見てください
+- 資格情報が漏れるといった安全に関わる問題は、Issues でなく [非公開の報告](security.md#安全に関わる問題の知らせ方) へ
 
 ## よくある質問
 
@@ -96,7 +106,7 @@ cafep は、今は無料です(商用の作業にも使えます)。条件は [L
 
 **Linux で使えますか**
 Linux は、列を動かすホストとして使えます([別の機械で動かす](hosts.md))。画面を出す cafep も、
-x64 の試し版があります([入れ方](../README.md#linux試し版))。まだ Nightly だけで、アプリの中からの更新はできません。
+x64 の試し版があります([入れ方](../README.md#linux試し版))。まだ Nightly だけで、Stable にはありません。
 
 **cafep を閉じると、Claude は止まりますか**
 止まりません。ホストが動かし続けます。PC が眠ったり電源が切れたりすると止まります。

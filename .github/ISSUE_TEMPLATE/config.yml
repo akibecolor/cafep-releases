@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全に関わる問題(Security)
+    url: https://github.com/akibecolor/cafep-releases/security/advisories/new
+    about: 資格情報が漏れる・ほかの人に操作されるといった問題は、公開の issue でなく、こちらから非公開で知らせてください
+  - name: 困ったとき・よくある質問(FAQ)
+    url: https://github.com/akibecolor/cafep-releases/blob/main/docs/faq.md
+    about: 入れられない・つながらないときの直し方があります

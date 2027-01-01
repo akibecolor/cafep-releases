@@ -1,0 +1,15 @@
+name: 要望(Feature request)
+description: こうなると助かる、ということ。英語でも構いません(English is welcome)
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 何をしたいときに、何に困っていますか(What are you trying to do)
+      description: ここに書いたことは誰でも読めます
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: どうなると助かりますか(What would help)

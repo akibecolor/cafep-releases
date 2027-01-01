@@ -1,0 +1,62 @@
+name: 不具合の報告(Bug report)
+description: cafep が思ったとおりに動かないとき。英語でも構いません(English is welcome)
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ここに書いたことは**誰でも読めます**。トークン・パスワード・会社やお客さまの名前・見せたくないファイルの中身は書かないでください。
+        資格情報が漏れるといった安全に関わる問題は、ここではなく [非公開の報告](https://github.com/akibecolor/cafep-releases/security/advisories/new) へお願いします。
+  - type: textarea
+    id: what
+    attributes:
+      label: 何が起きましたか(What happened)
+      description: 出た文があれば、そのまま写してください。画面の写しも貼れます(名前やパスが写っていないか見てから)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 起きるまでの手順(Steps to reproduce)
+      placeholder: |
+        1. 列を作る
+        2. …
+        毎回起きるか、ときどきかも書いてください
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: どうなると思っていましたか(Expected)
+  - type: input
+    id: version
+    attributes:
+      label: cafep の版(Version)
+      description: 設定の「アップデート」の「いまの版」
+      placeholder: 1.0.542(Stable)
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: cafep の画面を出している PC(Your computer)
+      options:
+        - Windows(x64)
+        - Windows(ARM64)
+        - Mac(Apple シリコン)
+        - Linux(x64・試し版)
+        - 入れる前・起動しない(下の欄に OS を書いてください)
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: 列を動かしている機械(Host)
+      placeholder: 同じ PC / ssh の先の Ubuntu 24.04 など
+  - type: textarea
+    id: extra
+    attributes:
+      label: ほかに気付いたこと(Anything else)
+      description: |
+        設定の「診断」で作れる診断の束(zip)は、頼まれるまで付けなくて大丈夫です。付けるときは、中を見て、
+        機械の名前やフォルダの名前を公開してよいか確かめてください

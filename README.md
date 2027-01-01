@@ -78,8 +78,8 @@ x64 の Linux で使える、試し版です。まだ Nightly だけで、Stable
 3. 「署名を確かめました」「SHA-256 を確かめました」と進み、「入れました」と出れば終わりです。
 4. アプリの一覧の「cafep」から起動します。
 
-入る場所は `~/.local/share/cafep-app` です。アプリの中からの更新はまだできません。新しい版にするときは、cafep を閉じて、同じ 1 行を
-もう一度動かします。消し方は [Linux の画面](docs/faq.md#linux-の画面試し版) にあります。
+入る場所は `~/.local/share/cafep-app` です。新しい版は、下の「更新」のとおりアプリの中から入れられます。
+1.0.567 までの版だけは、同じ 1 行をもう一度動かして、cafep を閉じて開き直します。消し方は [Linux の画面](docs/faq.md#linux-の画面試し版) にあります。
 
 ### 起動したら
 
@@ -111,12 +111,12 @@ Nightly だけです。
 
 - **更新**: 新しい版が出ると、窓の上のほうに知らせが出ます。「更新する」を押すと、cafep が閉じて新しい版で開き直します。初めは、
   PC の操作が 10 分無いときに自動でも更新します(設定の「アップデート」で切れます)。列と実行中の Claude は止まりません。
-  詳しくは [更新する](docs/guide.md#更新する)。Linux の試し版は、入れたときの 1 行をもう一度動かします
+  詳しくは [更新する](docs/guide.md#更新する)
 - **消し方**: 手順は [cafep を消す](docs/faq.md#cafep-を消す)
 
 ## 不具合の知らせ
 
-[Issues](https://github.com/akibecolor/cafep-releases/issues) に書いてください。cafep の版(設定の「アップデート」の
+[Issues](https://github.com/akibecolor/cafep-releases/issues/new/choose) に書いてください。cafep の版(設定の「アップデート」の
 「いまの版」)、OS とその版、起きたことと手順を添えてください。Issues は誰でも読めます。トークン・パスワードなどの秘密は
 書かないでください。安全に関わる問題は [問題の知らせ方](docs/security.md#安全に関わる問題の知らせ方) を見てください。
 
@@ -167,8 +167,8 @@ desktop mode.
 curl -fsSL https://github.com/akibecolor/cafep-releases/releases/latest/download/update-cafep-linux.sh | bash
 ```
 
-Then open "cafep" from your app launcher. It is installed in `~/.local/share/cafep-app`. Only Nightly is available for now, and
-there is no in-app update yet: close cafep and run the same line again to update.
+Then open "cafep" from your app launcher. It is installed in `~/.local/share/cafep-app`. Only Nightly is available for now.
+To update from 1.0.567 or earlier, run the same line again and restart cafep; later versions update from inside the app.
 
 **First start**: click "この PC のホストを入れる" (install the host on this PC), then "Claude CLI を入れる" (install Claude Code) if
 it is shown, add your Claude account in Settings > "ホスト・アカウント" (hosts and accounts), and create a column with "新しい列"
@@ -177,7 +177,7 @@ it is shown, add your Claude account in Settings > "ホスト・アカウント"
 **Stable and Nightly**: you get Stable by default. For the daily development build, add ` -Channel nightly` to the end of the
 second line (Windows) or of the line (macOS), or switch later in Settings > "アップデート" (update).
 
-**Bug reports**: open an [issue](https://github.com/akibecolor/cafep-releases/issues) with the cafep version, your OS and what
+**Bug reports**: open an [issue](https://github.com/akibecolor/cafep-releases/issues/new/choose) with the cafep version, your OS and what
 happened. Do not include secrets.
 
 **Terms**: free to use for now, including commercial work; no redistribution; paid terms may be introduced later with at least

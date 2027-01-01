@@ -21,12 +21,12 @@
 | `cafep-win-x64.zip`・`cafep-win-arm64.zip`           | Windows の cafep(x64・ARM64)                                                                                  |
 | `cafep-win-x64-app.zip`・`cafep-win-arm64-app.zip`   | 前の版から変わった所だけを入れて、更新を速くする部品                                                          |
 | `cafep-mac-arm64.zip`                                | Mac の cafep(Apple シリコン)                                                                                  |
-| `cafep-mac-arm64-app.zip`・`cafep-mac-arm64-app.txt` | 前の版から変わった所だけを入れて、更新を速くする部品と、その一覧 |
-| `cafep-linux-x64.tar.gz` | Linux の cafep(x64。試し版。今は Nightly だけ) |
+| `cafep-mac-arm64-app.zip`・`cafep-mac-arm64-app.txt` | 前の版から変わった所だけを入れて、更新を速くする部品と、その一覧                                              |
+| `cafep-linux-x64.tar.gz`                             | Linux の cafep(x64。試し版。今は Nightly だけ)                                                                |
 | `cafep-host-*.tar.gz`                                | OS ごとのホスト(列を動かすもの)。離れたホストが更新のときに自分で取ります                                     |
 | `*.sha256`                                           | それぞれのファイルの SHA-256                                                                                  |
 | `update-cafep.ps1`・`update-cafep.sh`                | 入れる・更新するスクリプト(Windows・Mac)                                                                      |
-| `update-cafep-linux.sh` | 入れる・更新するスクリプト(Linux) |
+| `update-cafep-linux.sh`                              | 入れる・更新するスクリプト(Linux)                                                                             |
 | `make-local-signing-cert.sh`                         | 署名の無い古い Mac の版で、更新のたびにキーチェーンのパスワードを聞かれるときに使うもの。今の版では要りません |
 | `hostclient-win-x64.exe`・`hostclient-win-arm64.exe` | cafep の開発の試験に使う道具。使うときには要りません                                                          |
 | `version.json`・`version.json.sig`                   | 版の情報(各ファイルの SHA-256 と受け取る版)と、その署名                                                       |
